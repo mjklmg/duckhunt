@@ -8,3 +8,7 @@ build/
 *.so
 *.dylib
 duckhunt
+
+# do lsp w vimie
+compile_flags.txt
+#
