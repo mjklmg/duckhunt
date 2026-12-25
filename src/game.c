@@ -22,14 +22,18 @@ void game_set_state(GameState state) {
 
 void game_init(void) {
 	state = STATE_PLAYING;
-	duck_init(&duck, (Vector2) { WIN_WIDTH * 0.5f, WIN_HEIGHT * 0.4f}, (Vector2) {100.0f, 100.0f});
+	duck_init_random(&duck);
 	HideCursor();
 }
 
 void game_update(float dt) {
 	duck_update(&duck, dt);
+	if (duck.is_fallen) {
+	    duck_init_random(&duck);
+	}
 	if (input_shoot_pressed()) {
 		if (duck_hit(&duck, input_mouse_pos())) {
+		        duck.is_shot = true;
 			TraceLog(LOG_INFO, "HIT!");
 		}
 	}
@@ -37,9 +41,9 @@ void game_update(float dt) {
 
 void game_draw(void) {
 	render_begin();
-		DrawTexture(render_get_assets()->background, 0, 0, WHITE);
-		duck_draw(&duck);
-		draw_crosshair();
+	DrawTexture(render_get_assets()->background, 0, 0, WHITE);
+	duck_draw(&duck);
+	draw_crosshair();
 	render_end();
 }
 
